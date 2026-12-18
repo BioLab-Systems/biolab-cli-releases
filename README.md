@@ -8,25 +8,18 @@ and projects. This preview supports **Apple silicon Macs (arm64)**.
 
 ## Homebrew
 
-### One-time setup
-
-Use current Homebrew. Review the [cask](https://github.com/BioLab-Systems/biolab-homebrew/blob/main/Casks/biolab.rb) before trusting
-it. The second command trusts only this cask.
+On an Apple silicon Mac with [Homebrew](https://brew.sh/), review the
+[cask](https://github.com/BioLab-Systems/homebrew-biolab/blob/main/Casks/biolab.rb) and run one command.
 
 ```sh
-brew tap biolab-systems/biolab https://github.com/BioLab-Systems/biolab-homebrew
-brew trust --cask biolab-systems/biolab/biolab
+brew install --cask biolab-systems/biolab/biolab
 ```
 
-### Install
+Homebrew adds BioLab’s tap and trusts only the named cask. No separate
+tap or trust command is needed. This preview comes from BioLab’s own tap.
 
-```sh
-brew install biolab
-biolab --version
-```
-
-The preview prints `biolab 0.0.1`. To disambiguate another package with
-the same name, use `brew install --cask biolab-systems/biolab/biolab`.
+Run `biolab --version` to confirm the installation. The CLI prints
+`biolab 0.0.1`. Homebrew tracks the full version `0.0.1-preview.edc0344`.
 
 ## Manual download
 
