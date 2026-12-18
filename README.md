@@ -1,116 +1,44 @@
 # BioLab CLI for macOS
 
-BioLab CLI is a [proprietary public preview](LICENSE.md) for personal and internal evaluation.
-[Download the Apple silicon release](https://github.com/BioLab-Systems/biolab-cli-releases/releases/tag/v0.0.1-preview.edc0344) or install it with Homebrew.
+**[Download for Mac](https://github.com/BioLab-Systems/biolab-cli-releases/releases/download/v0.1.0-preview.1/biolab-0.1.0-macos-arm64.pkg)** · 0.1.0 preview · Apple silicon · macOS 11 or later · 2 MB
 
-The BioLab command-line client (`biolab`) connects to BioLab.run workspaces
-and projects. This preview supports **Apple silicon Macs (arm64)**.
+BioLab CLI lets you check runs, browse results and resume project file transfers from Terminal.
+This [proprietary public preview](LICENSE.md) is for personal and internal evaluation with synthetic data.
+Use `--test` on each API command. The CLI selects the live API by default.
 
-## Homebrew
+## Install the Mac package
 
-On an Apple silicon Mac with [Homebrew](https://brew.sh/), review the
-[cask](https://github.com/BioLab-Systems/homebrew-biolab/blob/main/Casks/biolab.rb) and run one command.
+1. Choose one installation method. If you use the Homebrew cask, remove it with `brew uninstall --cask biolab` before switching. Check for other copies with `type -a biolab`.
+2. [Download the installer](https://github.com/BioLab-Systems/biolab-cli-releases/releases/download/v0.1.0-preview.1/biolab-0.1.0-macos-arm64.pkg). Check the Apple signature and publisher below. Open the package in Finder and follow the prompts. Administrator approval installs the CLI for all users.
+3. Open a new Terminal window. Run `biolab --version` and expect `biolab 0.1.0`. Run `biolab --help` to see the commands.
+
+The command is installed at `/usr/local/bin/biolab`. [Third-party notices](https://github.com/BioLab-Systems/biolab-cli-releases/releases/download/v0.1.0-preview.1/THIRD-PARTY-NOTICES.txt) are installed at `/usr/local/share/doc/biolab/THIRD-PARTY-NOTICES.txt`.
+
+## Verify the Mac installer
+
+Run these commands in the folder containing your download.
+
+```sh
+pkg=biolab-0.1.0-macos-arm64.pkg
+pkgutil --check-signature "$pkg"
+spctl --assess --type install -vv "$pkg"
+shasum -a 256 "$pkg"
+```
+
+Look for Developer ID Installer **Biswa Bijaya Samal (5A25N2E6NB)** and an accepted Gatekeeper assessment. Stop if macOS displays a security warning.
+The SHA-256 of the stapled package is `68de625833da74885fa6326980e63eb37eec71de5c546aee3a9b8f444e70eadd`.
+The [separate checksum](https://github.com/BioLab-Systems/biolab-cli-releases/releases/download/v0.1.0-preview.1/biolab-0.1.0-macos-arm64.pkg.sha256) is unsigned. Apple signed-package verification and notarization apply to this installer.
+The signed manifest for the earlier DMG and ZIP covers only that earlier release.
+
+## Homebrew alternative
+
+The [BioLab cask](https://github.com/BioLab-Systems/homebrew-biolab/blob/main/Casks/biolab.rb) currently installs the earlier Apple silicon preview, `biolab 0.0.1`.
 
 ```sh
 brew install --cask biolab-systems/biolab/biolab
 ```
 
-Homebrew adds BioLab’s tap and trusts only the named cask. No separate
-tap or trust command is needed. This preview comes from BioLab’s own tap.
-
-Run `biolab --version` to confirm the installation. The CLI prints
-`biolab 0.0.1`. Homebrew tracks the full version `0.0.1-preview.edc0344`.
-
-## Manual download
-
-Open [GitHub Releases](https://github.com/BioLab-Systems/biolab-cli-releases/releases)
-and find version `v0.0.1-preview.edc0344`. Download one of the following
-packages and the three verification files from that release, plus
-`THIRD-PARTY-NOTICES.txt`.
-
-| Package | File |
-| --- | --- |
-| Recommended disk image | `biolab-0.0.1-preview.edc0344-macos-arm64.dmg` |
-| ZIP archive | `biolab-0.0.1-preview.edc0344-macos-arm64-signed.zip` |
-| File hashes | `SHA256SUMS` |
-| Manifest signature | `SHA256SUMS.sig` |
-| Release public key | `biolab-cli.pub` |
-
-Both packages contain the same Apple Developer ID-signed and notarized
-executable. The disk image also has an attached Apple notarization ticket.
-
-## Verify before installing
-
-Keep the downloaded files together in a dedicated folder and open Terminal
-there. Obtain the trusted SHA-256 fingerprint of the release public key
-through an independently authenticated BioLab channel. The expected
-PEM file fingerprint for this preview is
-`193e48ae442b17ad8e9771d369d99c454bf49700a08530e5ac92a298714fcfa2`.
-Confirm that value independently before using it.
-
-Set `BIOLAB_RELEASE_KEY_SHA256` to that fingerprint (64 lowercase hex
-characters). Verify the key, the signed checksum manifest, and the exact
-package you downloaded. Choose the DMG or ZIP filename on the first line.
-
-```sh
-package=biolab-0.0.1-preview.edc0344-macos-arm64.dmg
-(
-  set -eu
-  test -n "${BIOLAB_RELEASE_KEY_SHA256:?Set the independently confirmed fingerprint first}"
-  test "$(shasum -a 256 biolab-cli.pub | awk '{print $1}')" = "$BIOLAB_RELEASE_KEY_SHA256"
-  openssl dgst -sha384 -verify biolab-cli.pub -signature SHA256SUMS.sig SHA256SUMS
-  expected=$(awk -v f="$package" '$2 == f && NF == 2 { print $1 }' SHA256SUMS)
-  test "$(printf '%s' "$expected" | wc -c | tr -d ' ')" = 64
-  test "$(shasum -a 256 "$package" | awk '{print $1}')" = "$expected"
-  echo 'Package and signature verified.'
-)
-```
-
-Continue only if the last line confirms verification. Stop if any check
-fails. If you cannot independently establish the key fingerprint, obtain
-it from BioLab support before proceeding.
-
-### Install from the DMG (recommended)
-
-Check the verified disk image with Gatekeeper.
-
-```sh
-spctl --assess --type open --context context:primary-signature \
-  --ignore-cache --no-cache -vv \
-  biolab-0.0.1-preview.edc0344-macos-arm64.dmg
-```
-
-Expect acceptance with source `Notarized Developer ID`. Open the image
-in Finder, copy the `biolab` file to a dedicated folder under your home
-directory, and eject the image.
-
-Inside that folder, verify the copied executable and run it.
-
-```sh
-(
-  set -eu
-  codesign --verify --strict --verbose=2 -R='notarized' --check-notarization ./biolab
-  ./biolab --version
-  ./biolab --help
-)
-```
-
-The expected version is `biolab 0.0.1`. You can add the installation
-folder to your shell's PATH to invoke `biolab` from any directory.
-
-### Install from the ZIP
-
-After checking the ZIP filename against the signed manifest, extract it
-in Finder to a new folder. Check the extracted `biolab` and try the same
-`codesign`, version and help commands above. The executable has a
-notarization record available through Apple, so this check may need
-internet access.
-
-The Gatekeeper app assessment (`spctl --type execute`) can reject
-standalone executables even when their signatures and notarization records
-are valid. Use the disk image for the Gatekeeper download assessment and
-the code-signature check above for the standalone tool. If macOS blocks a
-launch, stop and report the message to BioLab support.
+For the earlier disk image, ZIP and signed verification files, use the [original preview instructions](https://github.com/BioLab-Systems/biolab-cli-releases/blob/v0.0.1-preview.edc0344/README.md#verify-before-installing).
 
 ## Connect to the test environment
 

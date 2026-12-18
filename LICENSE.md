@@ -13,7 +13,7 @@ works of the BioLab CLI. These terms preserve any rights you have under
 applicable law and the terms of the services hosting these files.
 
 Third-party components remain subject to their own licenses. See the
-[third-party notices](https://github.com/BioLab-Systems/biolab-cli-releases/releases/download/v0.0.1-preview.edc0344/THIRD-PARTY-NOTICES.txt).
+[third-party notices](https://github.com/BioLab-Systems/biolab-cli-releases/releases/download/v0.1.0-preview.1/THIRD-PARTY-NOTICES.txt).
 
 This preview is for evaluation with synthetic data. Use the test environment
 with `--test`. The preview is not intended for clinical or diagnostic use.
